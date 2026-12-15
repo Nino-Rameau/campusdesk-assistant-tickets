@@ -1,14 +1,19 @@
 const formulaire = document.querySelector("form")
 const champ = document.getElementById("question")
 const bouton = document.getElementById("envoyer-question")
-const zoneReponse = document.getElementById("reponse")
+const zoneA = document.getElementById("reponse-A")
+const zoneB = document.getElementById("reponse-B")
+const statut = document.getElementById("statut")
+const resultats = document.getElementById("resultats")
 
 formulaire.addEventListener("submit", async (event) => {
 
     event.preventDefault()
 
     bouton.disabled = true
-    zoneReponse.textContent = "En cours de traitement..."
+    resultats.classList.add("hidden")
+    statut.textContent = "Génération en cours..."
+    statut.classList.remove("hidden")
 
     try {
         const reponse = await fetch("/api/question", {
@@ -21,13 +26,16 @@ formulaire.addEventListener("submit", async (event) => {
         const donnees = await reponse.json()
 
         if (reponse.ok) {
-            zoneReponse.textContent = donnees.reponse
+            zoneA.textContent = donnees.reponseA
+            zoneB.textContent = donnees.reponseB
+            statut.classList.add("hidden")
+            resultats.classList.remove("hidden")
         } else {
-            zoneReponse.textContent = donnees.erreur
+            statut.textContent = donnees.erreur
         }
 
     } catch (erreur) {
-        zoneReponse.textContent = "Erreur de communication avec le serveur ou traitement trop long. Veuillez réessayer."
+        statut.textContent = "Erreur de communication avec le serveur ou traitement trop long. Veuillez réessayer."
 
     } finally {
         bouton.disabled = false

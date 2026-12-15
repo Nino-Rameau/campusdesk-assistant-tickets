@@ -1,5 +1,6 @@
 import express from "express"
 import { repondre } from "../services/models.js"
+import { promptA, promptB } from "../prompts.js"
 
 const router = express.Router()
 
@@ -18,8 +19,11 @@ router.post("/", async (req, res) => {
     }
 
     try {
-        const reponse = await repondre(questionNettoyee)
-        res.json({ reponse })
+        const [reponseA, reponseB] = await Promise.all([
+            repondre(questionNettoyee, promptA),
+            repondre(questionNettoyee, promptB)
+        ])
+        res.json({ reponseA, reponseB })
     } catch (erreur) {
         console.error(erreur)
         res.status(500).json({ erreur: "Erreur interne du serveur" })
