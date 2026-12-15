@@ -1,8 +1,9 @@
 import express from "express"
+import { repondre } from "../services/models.js"
 
 const router = express.Router()
 
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
 
     const question = req.body?.question
 
@@ -16,7 +17,13 @@ router.post("/", (req, res) => {
         return res.status(400).json({ erreur: "La question ne peut pas être vide ni dépasser 1000 caractères" })
     }
 
-    res.json({ question: questionNettoyee })
+    try {
+        const reponse = await repondre(questionNettoyee)
+        res.json({ reponse })
+    } catch (erreur) {
+        console.error(erreur)
+        res.status(500).json({ erreur: "Erreur interne du serveur" })
+    }
 })
 
 export default router
