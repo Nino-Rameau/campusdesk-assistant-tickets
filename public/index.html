@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CampusDesk</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <script src="app.js" defer></script>
+    </head>
+    <body class="min-h-screen w-full flex flex-col items-center">
+        <header>
+            <nav></nav>
+        </header>
+        <main class="flex flex-col w-full items-center justify-center flex-grow">
+            <h1 class="text-3xl">Bienvenue sur CampusDesk</h1>
+            <form class="flex flex-col w-[50%] border border-gray-300 rounded-md p-4 gap-4 mt-4">
+                <textarea id="reponse" readonly class="border border-gray-300 rounded-md p-2 mt-4 h-40"></textarea>
+                <span>Réponse générée par IA, vérifiez les sources</span>
+                <input type="text" placeholder="Entrez votre message..." id="question" required class="border border-gray-300 rounded-md p-2">
+                <button type="submit" id="envoyer-question" class="bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600">Envoyer</button>
+            </form>
+        </main>
+        <footer class="bg-gray-800 w-full text-white py-4 mt-8 flex justify-around items-center">
+            <p>&copy; 2026 CampusDesk. Tous droits réservés.</p>
+            <span>Réalisé par <a href="https://nino-rameau.fr" target="_blank">Nino Rameau</a></span>
+        </footer>
+    </body>
+</html>
