@@ -71,8 +71,6 @@ Puis ouvrir http://localhost:3000.
 
 **[Nino Rameau](https://nino-rameau.fr)** - [LinkedIn](https://www.linkedin.com/in/nino-rameau-1a0636332/) - [GitHub](https://github.com/Nino-Rameau)
 
-Binôme : à compléter
-
 ## Contexte
 
 Projet réalisé dans le cadre scolaire en décembre 2026. Les données du corpus sont fictives.
