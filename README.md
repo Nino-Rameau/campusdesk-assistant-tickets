@@ -18,16 +18,17 @@ L'assistant cherche dans une banque de connaissances, répond à la question et 
 - **Express** : framework backend pour Node.js.
 - **dotenv** : chargement de la configuration depuis le fichier .env.
 - **openai** : client JavaScript utilisé pour appeler l'API compatible OpenAI d'Ollama (l'API payante d'OpenAI n'est pas utilisée).
-- **Ollama** : exécution des modèles en local, avec le modèle qwen2.5:7b.
+- **Ollama** : exécution des modèles en local, avec qwen2.5:7b pour générer les réponses et bge-m3 pour les embeddings (recherche documentaire).
 
 ## Installation
 
 Prérequis : Node.js, npm et [Ollama](https://ollama.com/download).
 
-Télécharger le modèle :
+Télécharger les modèles :
 
 ```bash
 ollama pull qwen2.5:7b
+ollama pull bge-m3
 ```
 
 Installer les dépendances :
