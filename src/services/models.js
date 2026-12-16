@@ -1,15 +1,9 @@
 import "dotenv/config"
 import OpenAI from "openai"
-import { readFileSync } from "node:fs"
 
 const client = new OpenAI({ timeout: 30000, maxRetries: 0 })
 
-const contenu = readFileSync(new URL("../../data/corpus.json", import.meta.url), "utf-8")
-const corpus = JSON.parse(contenu)
-
-const passages = corpus.filter(p => p.id === "AUTH-01" || p.id === "AUTH-02")
-
-export async function repondre(question, prompt) {
+export async function repondre(question, prompt, passages) {
 
     const textePassages = passages
         .map(p => `[${p.id}] ${p.titre} : ${p.texte}`)
