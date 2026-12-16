@@ -49,6 +49,7 @@ Puis renseigner les valeurs :
 OPENAI_BASE_URL=http://localhost:11434/v1
 OPENAI_API_KEY=ollama
 OPENAI_MODEL=qwen2.5:7b
+OPENAI_EMBEDDING_MODEL=bge-m3
 ```
 
 Vérifier l'accès au modèle :
