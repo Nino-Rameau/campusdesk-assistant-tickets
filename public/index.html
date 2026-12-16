@@ -7,36 +7,44 @@
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <script src="app.js" defer></script>
     </head>
-    <body class="min-h-screen w-full flex flex-col items-center bg-gray-800 text-white">
-        <header>
-            <nav></nav>
-        </header>
-        <main class="flex flex-col w-full items-center justify-center flex-grow">
+    <body class="h-screen flex flex-col bg-gray-800 text-white">
+        <main class="flex-1 overflow-y-auto w-full flex flex-col items-center p-4 gap-4">
             <h1 class="text-3xl font-bold">CampusDesk</h1>
-            <form class="flex flex-col w-[50%] border border-gray-300 rounded-md p-4 gap-4 mt-4">
-                <div class="flex gap-2">
-                    <input type="text" placeholder="Entrez votre message..." id="question" required class="border border-gray-300 rounded-md p-2 w-full">
-                    <button type="submit" id="envoyer-question" class="bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600">Envoyer</button>
-                </div>
-                <p id="statut" class="hidden text-gray-500"></p>
-                <div id="resultats" class="hidden">
-                    <div class="flex gap-2">
-                        <div class="w-1/2">
-                            <h2>Prompt A</h2>
-                            <textarea id="reponse-A" readonly class="border border-gray-300 rounded-md p-2 mt-4 h-60 w-full"></textarea>
-                        </div>
-                        <div class="w-1/2">
-                            <h2>Prompt B</h2>
-                            <textarea id="reponse-B" readonly class="border border-gray-300 rounded-md p-2 mt-4 h-60 w-full"></textarea>
-                        </div>
+
+            <p id="statut" class="hidden text-gray-400"></p>
+
+            <div id="suggestions" class="flex flex-wrap gap-2 justify-center max-w-2xl mt-8">
+                <button type="button" class="suggestion border border-gray-600 rounded-full px-3 py-1 text-sm text-gray-300 hover:bg-gray-700">Combien de temps dure un lien de réinitialisation ?</button>
+                <button type="button" class="suggestion border border-gray-600 rounded-full px-3 py-1 text-sm text-gray-300 hover:bg-gray-700">Comment confirmer une priorité ?</button>
+                <button type="button" class="suggestion border border-gray-600 rounded-full px-3 py-1 text-sm text-gray-300 hover:bg-gray-700">Comment créer un ticket ?</button>
+                <button type="button" class="suggestion border border-gray-600 rounded-full px-3 py-1 text-sm text-gray-300 hover:bg-gray-700">Comment exporter mes données ?</button>
+            </div>
+
+            <div id="resultats" class="hidden w-[90%] max-w-5xl flex flex-col gap-4">
+                <div class="flex gap-4">
+                    <div class="w-1/2">
+                        <h2 class="mb-2 text-gray-300">Prompt A</h2>
+                        <div id="reponse-A" class="border border-gray-600 bg-gray-900 rounded-md p-3 w-full whitespace-pre-wrap"></div>
                     </div>
-                    <span>Réponse générée par IA, vérifiez les sources</span>
+                    <div class="w-1/2">
+                        <h2 class="mb-2 text-gray-300">Prompt B</h2>
+                        <div id="reponse-B" class="border border-gray-600 bg-gray-900 rounded-md p-3 w-full whitespace-pre-wrap"></div>
+                    </div>
                 </div>
-            </form>
+                <span class="text-gray-400 text-sm">Réponse générée par IA, vérifiez les sources</span>
+                <div>
+                    <h3 class="mb-1">Sources utilisées :</h3>
+                    <ul id="sources"></ul>
+                </div>
+            </div>
         </main>
-        <footer class="bg-gray-900 w-full text-white py-4 mt-8 flex justify-around items-center">
-            <p>&copy; 2026 CampusDesk. Tous droits réservés.</p>
-            <span>Réalisé par <a href="https://nino-rameau.fr" target="_blank">Nino Rameau</a></span>
-        </footer>
+
+        <form class="w-full bg-gray-800 border-t border-gray-700 py-3 px-4 flex justify-center">
+            <div class="w-[90%] max-w-5xl flex gap-2">
+                <button type="button" id="nouvelle-conv" class="border border-gray-600 text-gray-300 rounded-md px-3 hover:bg-gray-700 whitespace-nowrap">Nouvelle conversation</button>
+                <input type="text" placeholder="Entrez votre message..." id="question" required class="border border-gray-600 bg-gray-900 rounded-md p-2 w-full">
+                <button type="submit" id="envoyer-question" class="bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600">Envoyer</button>
+            </div>
+        </form>
     </body>
 </html>
