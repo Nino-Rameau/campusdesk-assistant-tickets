@@ -22,14 +22,34 @@ router.post("/", async (req, res) => {
     try {
         const passages = await rechercher(questionNettoyee)
 
-        const [reponseA, reponseB] = await Promise.all([
-            repondre(questionNettoyee, promptA, passages),
-            repondre(questionNettoyee, promptB, passages)
-        ])
-        res.json({ reponseA, reponseB, passages: passages.map(p => ({ id: p.id, titre: p.titre, texte: p.texte, score: p.score })) })
+        res.setHeader("Content-Type", "text/event-stream")
+        res.setHeader("Cache-Control", "no-cache")
+        res.setHeader("Connection", "keep-alive")
+        res.flushHeaders()
+
+        const envoyer = (objet) => res.write(`data: ${JSON.stringify(objet)}\n\n`)
+
+        envoyer({
+            type: "passages",
+            passages: passages.map(p => ({ id: p.id, titre: p.titre, texte: p.texte, score: p.score }))
+        })
+
+        await repondre(questionNettoyee, promptA, passages,
+            (champ, texte) => envoyer({ type: "delta", slot: "A", champ, texte }))
+
+        await repondre(questionNettoyee, promptB, passages,
+            (champ, texte) => envoyer({ type: "delta", slot: "B", champ, texte }))
+
+        envoyer({ type: "fin" })
+        res.end()
     } catch (erreur) {
         console.error(erreur)
-        res.status(500).json({ erreur: "Erreur interne du serveur" })
+        if (res.headersSent) {
+            res.write(`data: ${JSON.stringify({ type: "erreur", message: "Erreur interne du serveur" })}\n\n`)
+            res.end()
+        } else {
+            res.status(500).json({ erreur: "Erreur interne du serveur" })
+        }
     }
 })
 
