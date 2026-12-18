@@ -6,11 +6,18 @@ L'assistant cherche dans une banque de connaissances, répond à la question et 
 
 ## Sommaire
 
-1. [Technologies utilisées](#technologies-utilisées)
-2. [Installation](#installation)
-3. [Lancement](#lancement)
-4. [Auteurs](#auteurs)
-5. [Contexte](#contexte)
+1. [Aperçu](#aperçu)
+2. [Technologies utilisées](#technologies-utilisées)
+3. [Installation](#installation)
+4. [Lancement](#lancement)
+5. [Auteurs](#auteurs)
+6. [Contexte](#contexte)
+
+## Aperçu
+
+Deux prompts (A et B) sont comparés côte à côte. Au-dessus de chaque réponse, un bloc repliable affiche le raisonnement du modèle, qui se tape en direct. Les sources utilisées sont listées avec leur score.
+
+![Interface de l'assistant](img/interface.webp)
 
 ## Technologies utilisées
 
@@ -18,7 +25,7 @@ L'assistant cherche dans une banque de connaissances, répond à la question et 
 - **Express** : framework backend pour Node.js.
 - **dotenv** : chargement de la configuration depuis le fichier .env.
 - **openai** : client JavaScript utilisé pour appeler l'API compatible OpenAI d'Ollama (l'API payante d'OpenAI n'est pas utilisée).
-- **Ollama** : exécution des modèles en local, avec qwen2.5:7b pour générer les réponses et bge-m3 pour les embeddings (recherche documentaire).
+- **Ollama** : exécution des modèles en local, avec deepseek-r1:8b pour générer les réponses (modèle de raisonnement, dont la réflexion est affichée) et bge-m3 pour les embeddings (recherche documentaire).
 
 ## Installation
 
@@ -27,7 +34,7 @@ Prérequis : Node.js, npm et [Ollama](https://ollama.com/download).
 Télécharger les modèles :
 
 ```bash
-ollama pull qwen2.5:7b
+ollama pull deepseek-r1:8b
 ollama pull bge-m3
 ```
 
@@ -48,7 +55,7 @@ Puis renseigner les valeurs :
 ```
 OPENAI_BASE_URL=http://localhost:11434/v1
 OPENAI_API_KEY=ollama
-OPENAI_MODEL=qwen2.5:7b
+OPENAI_MODEL=deepseek-r1:8b
 OPENAI_EMBEDDING_MODEL=bge-m3
 ```
 
